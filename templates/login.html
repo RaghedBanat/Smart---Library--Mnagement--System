@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Library V3 - Sign In</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.25);
+            width: 100%;
+            max-width: 410px;
+            text-align: center;
+        }
+        .brand-badge {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        h2 { margin: 5px 0 8px; color: #0f172a; font-size: 26px; }
+        p { color: #64748b; font-size: 14px; margin-bottom: 25px; }
+        input {
+            width: 100%;
+            padding: 13px 15px;
+            margin-bottom: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+        input:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+        .btn-group { display: flex; gap: 10px; margin-top: 10px; }
+        button {
+            flex: 1;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+        .btn-login { background: #2563eb; color: white; }
+        .btn-login:hover { background: #1d4ed8; }
+        .btn-register { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+        .btn-register:hover { background: #e2e8f0; }
+        .alert {
+            padding: 11px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+        .alert-error { background: #fee2e2; color: #b91c1c; }
+        .alert-success { background: #dcfce7; color: #15803d; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <span class="brand-badge">DIGITAL LIBRARY PORTAL</span>
+        <h2>Smart Library</h2>
+        <p>Sign in or create an account to reserve & manage books</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <input type="email" name="user_email" placeholder="University or Personal Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+
+            <div class="btn-group">
+                <button type="submit" name="action" value="login" class="btn-login">Sign In</button>
+                <button type="submit" name="action" value="register" class="btn-register">Register</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

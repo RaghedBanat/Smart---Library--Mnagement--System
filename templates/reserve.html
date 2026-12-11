@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reservation Confirmed</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body {
+            background: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+        .success-icon {
+            width: 65px;
+            height: 65px;
+            background: #dcfce7;
+            color: #16a34a;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 15px;
+            font-weight: bold;
+        }
+        h2 { margin: 0 0 8px; color: #0f172a; }
+        .sub { color: #64748b; font-size: 14px; margin-bottom: 20px; }
+        .details-box {
+            text-align: left;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 18px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        .details-box p { margin: 8px 0; color: #334155; }
+        .btn-group { display: flex; gap: 10px; justify-content: center; }
+        .btn {
+            padding: 11px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .btn-primary { background: #2563eb; color: white; }
+        .btn-secondary { background: #e2e8f0; color: #1e293b; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="success-icon">&check;</div>
+        <h2>Reservation Confirmed!</h2>
+        <p class="sub">Confirmation details sent to <strong>{{ email }}</strong></p>
+
+        <div class="details-box">
+            <p><strong>Book:</strong> {{ title }}</p>
+            <p><strong>Author:</strong> {{ author }}</p>
+            <p><strong>Status:</strong> Reserved</p>
+            <p><strong>Return Due Date:</strong> {{ due_date }}</p>
+            {% if source_url %}
+            <p><a href="{{ source_url }}" target="_blank" style="color:#2563eb;">View Book on Open Library &rarr;</a></p>
+            {% endif %}
+        </div>
+
+        <div class="btn-group">
+            <a class="btn btn-secondary" href="/books">Browse More Books</a>
+            <a class="btn btn-primary" href="/my-reservations">My Reservations</a>
+        </div>
+    </div>
+</body>
+</html>
